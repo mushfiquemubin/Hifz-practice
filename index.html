@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>আয়াত অনুশীলন</title>
+<style>
+:root{--bg:#F4F6FA;--ink:#172033;--mute:#5B6479;--acc:#2D3A8C;--onacc:#fff;--soft:#E6EAF7;--rule:#D5DAE6;--card:#fff;--warn:#A8530B;--warnsoft:#FBEBDD;--ar:40px}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1322;--ink:#E9ECF6;--mute:#9BA4BD;--acc:#9AA8FF;--onacc:#0E1322;--soft:#1A2140;--rule:#2A3257;--card:#151B33;--warn:#F2B36A;--warnsoft:#2E2418}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hidden{display:none!important}
+
+.top{display:flex;align-items:center;gap:8px;padding:12px 16px 8px}
+.top h1{flex:1;font-size:18px;font-weight:600}
+.sq{min-width:44px;height:44px;border-radius:12px;border:1.5px solid var(--rule);font-size:17px;padding:0 12px;background:var(--card)}
+.bar{margin:0 16px 10px;padding:10px 14px;background:var(--soft);color:var(--acc);border-radius:12px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar span:last-child{color:var(--mute);font-weight:400}
+
+.stage{flex:1;min-height:0;margin:0 16px;background:var(--card);border:1.5px solid var(--rule);border-radius:22px;overflow:auto;display:flex;flex-direction:column;scroll-behavior:smooth}
+.inner{margin:auto 0;padding:26px 20px}
+@font-face{font-family:"IndoPakLocal";src:local("AlQuran IndoPak by QuranWBW"),local("AlQuran-IndoPak-by-QuranWBW"),local("Al Qalam Quran Majeed"),local("AlQalam Quran Majeed Web"),local("PDMS Saleem QuranFont"),local("Noorehira"),url("fonts/indopak.woff2") format("woff2"),url("https://db.onlinewebfonts.com/t/05779d80159ce2736e595e72dfdecbcf.woff2") format("woff2");font-display:swap}
+.ar{font-family:"IndoPakLocal","Scheherazade New","Noto Naskh Arabic","Amiri Quran","Traditional Arabic",serif;direction:rtl;text-align:center;font-size:var(--ar);line-height:2.3}
+.ar.empty{color:var(--acc);font-size:48px}
+.say{text-align:center;color:var(--mute);font-size:17px;line-height:1.8;margin-top:10px}
+.facts{display:grid;grid-template-columns:1fr 1.7fr 1fr;border:1.5px solid var(--rule);border-radius:14px;margin-top:22px;overflow:hidden}
+.facts div{padding:10px 8px;text-align:center;border-left:1.5px solid var(--rule)}
+.facts div:first-child{border-left:0}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.facts b{font-size:19px;font-weight:600}
+.after{margin-top:22px;padding-top:18px;border-top:2px dashed var(--rule)}
+.after .ar{font-size:calc(var(--ar) * .88)}
+.cap{text-align:center;color:var(--acc);font-size:15px;font-weight:600;margin:22px 0 26px;padding-top:6px;border-top:1.5px solid var(--rule)}
+.sep{text-align:center;color:var(--mute);font-size:14px;margin:0 0 4px}
+
+.dock{padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.row3{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{height:52px;border:1.5px solid var(--rule);border-radius:15px;font-size:16px;font-weight:500;background:var(--card);color:var(--acc)}
+.sec:disabled{color:var(--mute);opacity:.5}
+.pri{height:66px;background:var(--acc);color:var(--onacc);border-radius:18px;font-size:21px;font-weight:600;width:100%}
+.pri:disabled{opacity:.45}
+.bad{height:66px;border:2px solid var(--warn);color:var(--warn);background:var(--warnsoft);border-radius:18px;font-size:19px;font-weight:600}
+.ok{height:66px;background:var(--acc);color:var(--onacc);border-radius:18px;font-size:19px;font-weight:600}
+
+.sheet{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}
+.sheet h2{font-size:21px;font-weight:600}
+.sheet .body{flex:1;overflow:auto;padding:0 16px 16px}
+.sheet footer{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0));border-top:1.5px solid var(--rule);background:var(--bg)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:16px;padding:4px;margin-bottom:14px}
+.seg button{height:50px;border-radius:12px;font-size:18px;font-weight:500;color:var(--acc)}
+.seg button.on{background:var(--acc);color:var(--onacc)}
+.grp{background:var(--card);border:1.5px solid var(--rule);border-radius:18px;padding:14px 14px 16px;margin-bottom:14px}
+.grp h3{font-size:16px;font-weight:600;margin-bottom:2px}
+.grp p.sub{font-size:14px;color:var(--mute);line-height:1.6;margin-bottom:10px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 5px}
+select,input[type=number]{width:100%;height:54px;font:inherit;font-size:18px;padding:0 12px;border-radius:12px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink)}
+input:disabled{opacity:.5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--rule);font-size:16px;background:var(--bg)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+.count{margin:2px 2px 14px;color:var(--acc);font-weight:600;font-size:16px;line-height:1.6}
+.linkbtn{margin-top:8px;color:var(--warn);font-size:15px;text-decoration:underline;height:40px}
+
+.gate{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center}
+.gate .ar{font-size:54px;color:var(--acc)}
+.gate p{color:var(--mute);font-size:17px;line-height:1.8;max-width:420px}
+.gate .pri{width:auto;padding:0 30px;height:58px;font-size:19px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2D3A8C">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>@font-face{font-family:"Scheherazade New";src:url("fonts/scheherazade.woff2") format("woff2");font-weight:400;font-display:swap}</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>আয়াত অনুশীলন</h1>
+  <button class="sq" id="fMinus" aria-label="লেখা ছোট">অ−</button>
+  <button class="sq" id="fPlus" aria-label="লেখা বড়">অ+</button>
+  <button class="sq" id="openSet">সেটিংস</button>
+</div>
+<div class="bar"><span id="range"></span><span id="tally"></span></div>
+
+<div class="stage" id="stageBox"><div class="inner" id="stage"></div></div>
+
+<div class="dock">
+  <div class="row3 hidden" id="rowTools">
+    <button class="sec" id="detailBtn">বিস্তারিত</button>
+    <button class="sec" id="afterBtn">পরের আয়াত</button>
+    <button class="sec" id="skipBtn">এড়ান</button>
+  </div>
+  <div class="row2 hidden" id="rowRate">
+    <button class="bad" id="badBtn">আটকালো</button>
+    <button class="ok" id="okBtn">পারলাম</button>
+  </div>
+  <button class="pri" id="go" disabled>আয়াত দিন</button>
+</div>
+
+<div class="sheet hidden" id="sheet">
+  <header><h2>সেটিংস</h2></header>
+  <div class="body">
+    <div class="seg"><button id="tPara" class="on">পারা</button><button id="tSurah">সূরা</button><button id="tStuck">আটকানো</button></div>
+
+    <div id="paraBox" class="grp">
+      <h3>কোন পারা থেকে কোন পারা</h3>
+      <div class="chips" id="paraChips"></div>
+      <div class="pair"><div><label for="p1">শুরু</label><select id="p1"></select></div><div><label for="p2">শেষ</label><select id="p2"></select></div></div>
+    </div>
+
+    <div id="surahBox" class="grp hidden">
+      <h3>কোন সূরা থেকে কোন সূরা</h3>
+      <div class="pair"><div><label for="s1">শুরু</label><select id="s1"></select></div><div><label for="s2">শেষ</label><select id="s2"></select></div></div>
+      <h3 style="margin-top:18px">আয়াতের সীমা</h3>
+      <p class="sub" id="ayNote"></p>
+      <div class="pair"><div><label for="a1">আয়াত থেকে</label><input type="number" id="a1" min="1" inputmode="numeric"></div><div><label for="a2">আয়াত পর্যন্ত</label><input type="number" id="a2" min="1" inputmode="numeric"></div></div>
+    </div>
+
+    <div id="stuckBox" class="grp hidden">
+      <h3>আটকানো আয়াত</h3>
+      <p class="sub" id="stuckNote"></p>
+      <button class="linkbtn" id="clearStuck">তালিকা মুছে ফেলুন</button>
+    </div>
+
+    <div class="grp">
+      <h3>“পরের আয়াত” চাপলে একবারে কয়টি আসবে</h3>
+      <p class="sub">আবার চাপলে আরও আসবে।</p>
+      <div class="chips" id="moreChips"></div>
+    </div>
+
+    <div class="count" id="cnt"></div>
+  </div>
+  <footer><button class="pri" id="save">ঠিক আছে</button></footer>
+</div>
+
+<div class="gate hidden" id="gate">
+  <div class="ar">بِسْمِ ٱللَّهِ</div>
+  <p id="gateMsg"></p>
+  <button class="pri hidden" id="gateBtn">ডাউনলোড করুন</button>
+</div>
+
+<script>
+const NAMES="আল-ফাতিহা,আল-বাকারা,আলে ইমরান,আন-নিসা,আল-মায়িদা,আল-আনআম,আল-আরাফ,আল-আনফাল,আত-তাওবা,ইউনুস,হুদ,ইউসুফ,আর-রাদ,ইবরাহীম,আল-হিজর,আন-নাহল,বনী ইসরাঈল,আল-কাহফ,মারইয়াম,ত্বা-হা,আল-আম্বিয়া,আল-হাজ্জ,আল-মুমিনুন,আন-নূর,আল-ফুরকান,আশ-শুআরা,আন-নামল,আল-কাসাস,আল-আনকাবুত,আর-রূম,লুকমান,আস-সাজদা,আল-আহযাব,সাবা,ফাতির,ইয়াসীন,আস-সাফফাত,সোয়াদ,আয-যুমার,গাফির,হা-মীম আস-সাজদা,আশ-শূরা,আয-যুখরুফ,আদ-দুখান,আল-জাসিয়া,আল-আহকাফ,মুহাম্মদ,আল-ফাতহ,আল-হুজুরাত,ক্বাফ,আয-যারিয়াত,আত-তূর,আন-নাজম,আল-কামার,আর-রহমান,আল-ওয়াকিয়া,আল-হাদীদ,আল-মুজাদালা,আল-হাশর,আল-মুমতাহিনা,আস-সাফ,আল-জুমুআ,আল-মুনাফিকূন,আত-তাগাবুন,আত-তালাক,আত-তাহরীম,আল-মুলক,আল-কলম,আল-হাক্কাহ,আল-মাআরিজ,নূহ,আল-জিন,আল-মুজ্জাম্মিল,আল-মুদ্দাসসির,আল-কিয়ামাহ,আদ-দাহর,আল-মুরসালাত,আন-নাবা,আন-নাযিআত,আবাসা,আত-তাকবীর,আল-ইনফিতার,আল-মুতাফফিফীন,আল-ইনশিকাক,আল-বুরুজ,আত-তারিক,আল-আ'লা,আল-গাশিয়া,আল-ফাজর,আল-বালাদ,আশ-শামস,আল-লাইল,আদ-দুহা,আল-ইনশিরাহ,আত-তীন,আল-আলাক,আল-কদর,আল-বাইয়্যিনাহ,আয-যিলযাল,আল-আদিয়াত,আল-কারিআ,আত-তাকাসুর,আল-আসর,আল-হুমাযাহ,আল-ফীল,কুরাইশ,আল-মাউন,আল-কাউসার,আল-কাফিরূন,আন-নাসর,আল-লাহাব,আল-ইখলাস,আল-ফালাক,আন-নাস".split(",");
+// প্রতিটি পারা শুরু হয় [সূরা, আয়াত] থেকে
+const JUZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const API="https://api.quran.com/api/v4/quran/verses/indopak",KEY="ayatData_indopak1";
+const $=id=>document.getElementById(id);
+const BN=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const AR=n=>String(n).replace(/\d/g,d=>"\u06F0\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]);
+function h(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+let V=[],maxAy={},pool=[],bag=[],cur=-1,showDetail=false,shown=0;
+let st=Object.assign({mode:"para",p1:1,p2:30,s1:1,s2:114,a1:1,a2:7,fs:40,more:3},load("ayatSt",{}));
+let stuck=new Set(load("ayatStuck",[]));
+const today=()=>new Date().toISOString().slice(0,10);
+let tally=load("ayatTally",{d:today(),ok:0,bad:0});
+if(tally.d!==today())tally={d:today(),ok:0,bad:0};
+
+const juzOf=(s,a)=>{for(let i=29;i>=0;i--){const[js,ja]=JUZ[i];if(s>js||(s===js&&a>=ja))return i+1}return 1};
+const strip=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"");
+const key=v=>v.s+":"+v.a;
+
+/* ---------- ডেটা ---------- */
+function build(rows){
+  V=[];maxAy={};
+  for(const[s,a,t0]of rows){
+    let t=t0.trim().replace(/\u064A/g,"\u06CC").replace(/\u0643/g,"\u06A9").replace(/\u0647/g,"\u06C1");
+    if(a===1&&s!==1&&s!==9){const w=t.split(" ");if(strip(w[0]).startsWith("بسم"))t=w.slice(4).join(" ")}
+    V.push({s,a,t,j:juzOf(s,a)});maxAy[s]=Math.max(maxAy[s]||0,a);
+  }
+}
+function gate(msg,btn){$("gate").classList.remove("hidden");$("gateMsg").textContent=msg;$("gateBtn").classList.toggle("hidden",!btn)}
+async function download(){
+  gate("ডাউনলোড হচ্ছে…",false);
+  try{
+    const r=await fetch(API);if(!r.ok)throw new Error("HTTP "+r.status);
+    const j=await r.json(),rows=[];
+    j.verses.forEach(v=>{const[a,b]=v.verse_key.split(":");rows.push([+a,+b,v.text_indopak])});
+    if(rows.length!==6236)throw new Error("আয়াত সংখ্যা "+rows.length);
+    put(KEY,rows);build(rows);start();
+  }catch(err){gate("ডাউনলোড হয়নি। ইন্টারনেট চালু আছে কিনা দেখে আবার চেষ্টা করুন। ("+err.message+")",true)}
+}
+$("gateBtn").onclick=download;
+function boot(){
+  const c=load(KEY,null);
+  if(c&&c.length===6236){build(c);start()}
+  else gate("প্রথমবার একবার ইন্টারনেট লাগবে। কুরআনের লেখা ডাউনলোড হয়ে ফোনে থেকে যাবে, এরপর ইন্টারনেট ছাড়াই চলবে।",true);
+}
+
+/* ---------- সেটিংস ---------- */
+const PARA_CHIPS=[["সব পারা",1,30],["১–১০",1,10],["১১–২০",11,20],["২১–৩০",21,30],["৩০তম (আম্মা)",30,30]];
+function fill(el,n,f){el.innerHTML="";for(let i=1;i<=n;i++){const o=h("option",null,f(i));o.value=i;el.appendChild(o)}}
+function start(){
+  $("gate").classList.add("hidden");
+  fill($("p1"),30,i=>"পারা "+BN(i));fill($("p2"),30,i=>"পারা "+BN(i));
+  fill($("s1"),114,i=>BN(i)+". "+NAMES[i-1]);fill($("s2"),114,i=>BN(i)+". "+NAMES[i-1]);
+  PARA_CHIPS.forEach(([l,a,b])=>{const c=h("button","chip",l);c.onclick=()=>{st.p1=a;st.p2=b;refresh()};c.dataset.a=a;c.dataset.b=b;$("paraChips").appendChild(c)});
+  [1,2,3,5].forEach(n=>{const c=h("button","chip",BN(n)+"টি");c.onclick=()=>{st.more=n;refresh()};c.dataset.n=n;$("moreChips").appendChild(c)});
+  applyFs();refresh();empty();$("go").disabled=false;
+}
+function readUI(){
+  st.p1=+$("p1").value;st.p2=+$("p2").value;st.s1=+$("s1").value;st.s2=+$("s2").value;
+  st.a1=Math.max(1,+$("a1").value||1);st.a2=Math.max(1,+$("a2").value||1);
+}
+function buildPool(){
+  pool=[];bag=[];
+  if(st.mode==="para"){const lo=Math.min(st.p1,st.p2),hi=Math.max(st.p1,st.p2);V.forEach((v,i)=>{if(v.j>=lo&&v.j<=hi)pool.push(i)})}
+  else if(st.mode==="surah"){
+    const lo=Math.min(st.s1,st.s2),hi=Math.max(st.s1,st.s2),one=lo===hi,al=Math.min(st.a1,st.a2),ah=Math.max(st.a1,st.a2);
+    V.forEach((v,i)=>{if(v.s>=lo&&v.s<=hi&&(!one||(v.a>=al&&v.a<=ah)))pool.push(i)});
+  }else V.forEach((v,i)=>{if(stuck.has(key(v)))pool.push(i)});
+}
+function summary(){
+  if(st.mode==="stuck")return "শুধু আটকানো আয়াত";
+  if(st.mode==="para"){const lo=Math.min(st.p1,st.p2),hi=Math.max(st.p1,st.p2);return lo===hi?"পারা "+BN(lo):"পারা "+BN(lo)+" – "+BN(hi)}
+  const lo=Math.min(st.s1,st.s2),hi=Math.max(st.s1,st.s2);
+  if(lo!==hi)return "সূরা "+NAMES[lo-1]+" – "+NAMES[hi-1];
+  return NAMES[lo-1]+", আয়াত "+BN(Math.min(st.a1,st.a2))+"–"+BN(Math.min(Math.max(st.a1,st.a2),maxAy[lo]||999));
+}
+function showTally(){$("tally").textContent="আজ: পারলাম "+BN(tally.ok)+" · আটকালো "+BN(tally.bad)}
+function refresh(){
+  const m=st.mode;
+  $("tPara").classList.toggle("on",m==="para");$("tSurah").classList.toggle("on",m==="surah");$("tStuck").classList.toggle("on",m==="stuck");
+  $("paraBox").classList.toggle("hidden",m!=="para");$("surahBox").classList.toggle("hidden",m!=="surah");$("stuckBox").classList.toggle("hidden",m!=="stuck");
+  $("p1").value=st.p1;$("p2").value=st.p2;$("s1").value=st.s1;$("s2").value=st.s2;$("a1").value=st.a1;$("a2").value=st.a2;
+  const one=st.s1===st.s2,mx=maxAy[st.s1]||0;
+  $("a1").disabled=!one;$("a2").disabled=!one;$("a1").max=$("a2").max=mx;
+  $("ayNote").textContent=one?"এই সূরায় মোট "+BN(mx)+"টি আয়াত। কোন আয়াত থেকে কোন আয়াত পর্যন্ত আসবে ঠিক করুন।":"আয়াতের সীমা দিতে উপরে শুরু ও শেষ সূরা একই রাখুন।";
+  document.querySelectorAll("#paraChips .chip").forEach(c=>c.classList.toggle("on",+c.dataset.a===Math.min(st.p1,st.p2)&&+c.dataset.b===Math.max(st.p1,st.p2)));
+  document.querySelectorAll("#moreChips .chip").forEach(c=>c.classList.toggle("on",+c.dataset.n===st.more));
+  $("stuckNote").textContent=stuck.size?"এখন আটকানো আয়াত আছে "+BN(stuck.size)+"টি। এখান থেকে শুধু এগুলোই অনুশীলন হবে। কোনো আয়াত “পারলাম” দিলে তালিকা থেকে বাদ যাবে।":"এখনও কোনো আয়াত আটকানো হিসেবে চিহ্নিত নেই। অনুশীলনের সময় “আটকালো” চাপলে এখানে জমা হবে।";
+  buildPool();
+  $("cnt").textContent="এই সীমায় মোট "+BN(pool.length)+"টি আয়াত থেকে প্রশ্ন আসবে।";
+  $("range").textContent=summary();showTally();
+}
+$("openSet").onclick=()=>{$("sheet").classList.remove("hidden");refresh()};
+$("save").onclick=()=>{readUI();put("ayatSt",st);refresh();$("sheet").classList.add("hidden");empty()};
+$("tPara").onclick=()=>{readUI();st.mode="para";refresh()};
+$("tSurah").onclick=()=>{readUI();st.mode="surah";refresh()};
+$("tStuck").onclick=()=>{readUI();st.mode="stuck";refresh()};
+$("clearStuck").onclick=()=>{stuck.clear();put("ayatStuck",[]);refresh()};
+["p1","p2","s1","s2","a1","a2"].forEach(id=>$(id).addEventListener("change",()=>{readUI();refresh()}));
+
+/* ---------- আয়াত দেখানো ---------- */
+function toggleDock(active){
+  $("rowTools").classList.toggle("hidden",!active);$("rowRate").classList.toggle("hidden",!active);$("go").classList.toggle("hidden",active);
+}
+function empty(){
+  cur=-1;shown=0;showDetail=false;const s=$("stage");s.innerHTML="";
+  const msg=pool.length?"প্রস্তুত হলে নিচের বড় বোতাম চাপুন।":(st.mode==="stuck"?"আটকানো কোনো আয়াত নেই। সেটিংস থেকে পারা বা সূরা বেছে নিন।":"এই সীমায় কোনো আয়াত নেই। সেটিংস বদলান।");
+  s.append(h("div","ar empty","بِسْمِ ٱللَّهِ"),h("div","say",msg));
+  toggleDock(false);$("go").disabled=!pool.length;
+}
+function facts(v){
+  const f=h("div","facts"),cell=(l,t)=>{const d=h("div");d.append(h("small",null,l),h("b",null,t));return d};
+  f.append(cell("পারা",BN(v.j)),cell("সূরা",NAMES[v.s-1]),cell("আয়াত",BN(v.a)));return f;
+}
+function render(){
+  const v=V[cur],s=$("stage");s.innerHTML="";
+  s.append(h("div","ar",v.t));
+  if(showDetail)s.append(facts(v));
+  if(shown){
+    const box=h("div","after");
+    box.append(h("div","sep","এর পরের "+(shown>1?BN(shown)+"টি ":"")+"আয়াত"));
+    let prevS=v.s;
+    for(let i=1;i<=shown;i++){
+      const n=V[cur+i];if(!n)break;
+      if(n.s!==prevS){box.append(h("div","cap","সূরা "+NAMES[n.s-1]));prevS=n.s}
+      box.append(h("div","ar",n.t+" \uFD3F"+AR(n.a)+"\uFD3E"));
+    }
+    s.append(box);
+  }
+  $("detailBtn").textContent=showDetail?"বিস্তারিত লুকান":"বিস্তারিত";
+  $("afterBtn").textContent=shown?"আরও দেখুন":"পরের আয়াত";
+  $("afterBtn").disabled=!V[cur+shown+1];
+  toggleDock(true);
+}
+function draw(){
+  if(!pool.length){empty();return}
+  if(!bag.length){bag=pool.slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}
+  cur=bag.pop();showDetail=false;shown=0;render();$("stageBox").scrollTop=0;
+}
+function rate(ok){
+  const k=key(V[cur]);
+  if(ok){tally.ok++;stuck.delete(k)}else{tally.bad++;stuck.add(k)}
+  put("ayatTally",tally);put("ayatStuck",[...stuck]);showTally();
+  if(st.mode==="stuck")buildPool();
+  draw();
+}
+$("go").onclick=draw;
+$("skipBtn").onclick=draw;
+$("okBtn").onclick=()=>rate(true);
+$("badBtn").onclick=()=>rate(false);
+$("detailBtn").onclick=()=>{showDetail=!showDetail;render()};
+$("afterBtn").onclick=()=>{
+  const last=Math.min(V.length-1-cur,shown+st.more);shown=last;render();
+  const b=$("stageBox");b.scrollTop=b.scrollHeight;
+};
+
+/* ---------- লেখার সাইজ ---------- */
+function applyFs(){document.documentElement.style.setProperty("--ar",st.fs+"px")}
+$("fPlus").onclick=()=>{st.fs=Math.min(64,st.fs+4);applyFs();put("ayatSt",st)};
+$("fMinus").onclick=()=>{st.fs=Math.max(26,st.fs-4);applyFs();put("ayatSt",st)};
+
+boot();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+</script>
+</body>
+</html>
