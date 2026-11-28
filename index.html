@@ -6,8 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <title>আয়াত অনুশীলন</title>
 <style>
-:root{--bg:#F4F6FA;--ink:#172033;--mute:#5B6479;--acc:#2D3A8C;--onacc:#fff;--soft:#E6EAF7;--rule:#D5DAE6;--card:#fff;--warn:#A8530B;--warnsoft:#FBEBDD;--ar:40px}
-@media(prefers-color-scheme:dark){:root{--bg:#0E1322;--ink:#E9ECF6;--mute:#9BA4BD;--acc:#9AA8FF;--onacc:#0E1322;--soft:#1A2140;--rule:#2A3257;--card:#151B33;--warn:#F2B36A;--warnsoft:#2E2418}}
+:root{--bg:#F4F6FA;--ink:#172033;--mute:#5B6479;--acc:#2D3A8C;--onacc:#fff;--soft:#E6EAF7;--rule:#D5DAE6;--card:#fff;--warn:#A8530B;--warnsoft:#FBEBDD;--ar:40px;--sh:rgba(23,32,51,.16)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1322;--ink:#E9ECF6;--mute:#9BA4BD;--acc:#9AA8FF;--onacc:#0E1322;--soft:#1A2140;--rule:#2A3257;--card:#151B33;--warn:#F2B36A;--warnsoft:#2E2418;--sh:rgba(0,0,0,.55}}
+:root[data-theme="dark"]{--bg:#0E1322;--ink:#E9ECF6;--mute:#9BA4BD;--acc:#9AA8FF;--onacc:#0E1322;--soft:#1A2140;--rule:#2A3257;--card:#151B33;--warn:#F2B36A;--warnsoft:#2E2418;--sh:rgba(0,0,0,.55}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);overflow:hidden}
@@ -72,9 +75,22 @@ input:disabled{opacity:.5}
 .gate .ar{font-size:54px;color:var(--acc)}
 .gate p{color:var(--mute);font-size:17px;line-height:1.8;max-width:420px}
 .gate .pri{width:auto;padding:0 30px;height:58px;font-size:19px}
+
+button{transition:transform .12s,box-shadow .12s}
+button:active:not(:disabled){transform:translateY(2px) scale(.99)}
+.top{margin:10px 14px 8px;padding:8px 10px 8px 18px;background:var(--card);border:1.5px solid var(--rule);border-radius:24px;box-shadow:0 10px 26px var(--sh),0 2px 4px var(--sh)}
+.sq{border:0;background:var(--soft);color:var(--acc);font-weight:600;border-radius:14px;box-shadow:0 4px 10px var(--sh)}
+.sq:active{box-shadow:0 1px 3px var(--sh)}
+.dock{margin:0 12px 10px;padding:12px;background:var(--card);border:1.5px solid var(--rule);border-radius:28px;box-shadow:0 -6px 26px var(--sh),0 2px 4px var(--sh)}
+.sec{border:0;background:var(--soft);border-radius:16px;box-shadow:0 4px 10px var(--sh)}
+.pri,.ok{border-radius:20px;box-shadow:0 10px 20px var(--sh),0 3px 0 rgba(0,0,0,.2)}
+.bad{border-radius:20px;box-shadow:0 8px 16px var(--sh),0 3px 0 rgba(0,0,0,.08)}
+.pri:active:not(:disabled),.ok:active,.bad:active{box-shadow:0 2px 6px var(--sh)}
+.stage{box-shadow:0 8px 24px var(--sh)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2D3A8C">
+<script>try{var _t=JSON.parse(localStorage.getItem("ayatSt")||"{}").theme;if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -131,6 +147,12 @@ input:disabled{opacity:.5}
     </div>
 
     <div class="grp">
+      <h3>রং</h3>
+      <p class="sub">সাদা বা ডার্ক নিজে বেছে নিন। “স্বয়ংক্রিয়” দিলে ফোনের সেটিং অনুযায়ী হবে।</p>
+      <div class="chips" id="themeChips"><button class="chip" data-t="auto">স্বয়ংক্রিয়</button><button class="chip" data-t="light">সাদা</button><button class="chip" data-t="dark">ডার্ক</button></div>
+    </div>
+
+    <div class="grp">
       <h3>“পরের আয়াত” চাপলে একবারে কয়টি আসবে</h3>
       <p class="sub">আবার চাপলে আরও আসবে।</p>
       <div class="chips" id="moreChips"></div>
@@ -160,7 +182,7 @@ const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 let V=[],maxAy={},pool=[],bag=[],cur=-1,showDetail=false,shown=0;
-let st=Object.assign({mode:"para",p1:1,p2:30,s1:1,s2:114,a1:1,a2:7,fs:40,more:3},load("ayatSt",{}));
+let st=Object.assign({mode:"para",p1:1,p2:30,s1:1,s2:114,a1:1,a2:7,fs:40,more:3,theme:"auto"},load("ayatSt",{}));
 let stuck=new Set(load("ayatStuck",[]));
 const today=()=>new Date().toISOString().slice(0,10);
 let tally=load("ayatTally",{d:today(),ok:0,bad:0});
@@ -312,6 +334,15 @@ function applyFs(){document.documentElement.style.setProperty("--ar",st.fs+"px")
 $("fPlus").onclick=()=>{st.fs=Math.min(64,st.fs+4);applyFs();put("ayatSt",st)};
 $("fMinus").onclick=()=>{st.fs=Math.max(26,st.fs-4);applyFs();put("ayatSt",st)};
 
+function applyTheme(){
+  const t=st.theme==="light"||st.theme==="dark"?st.theme:"auto",root=document.documentElement;
+  if(t==="auto")root.removeAttribute("data-theme");else root.setAttribute("data-theme",t);
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.content=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)?"#0E1322":"#2D3A8C";
+  document.querySelectorAll("#themeChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.t===t));
+}
+document.querySelectorAll("#themeChips .chip").forEach(c=>c.onclick=()=>{st.theme=c.dataset.t;put("ayatSt",st);applyTheme()});
+applyTheme();
 boot();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
