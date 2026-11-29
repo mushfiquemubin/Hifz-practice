@@ -1,4 +1,4 @@
-const CACHE = "ayat-v6";
+const CACHE = "ayat-v7";
 const FONT_URL = "https://db.onlinewebfonts.com/t/05779d80159ce2736e595e72dfdecbcf.woff2";
 const FILES = [
   "./",
